@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inline Define & Pronounce</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🔊</div>
+        <div class="logo-text">
+          <h1>Inline Define</h1>
+          <span>& Pronounce</span>
+        </div>
+      </div>
+      <span class="version-tag">v1.0.0</span>
+    </header>
+
+    <!-- Quick Search / Test Tool -->
+    <section class="section">
+      <label class="section-label">Quick Test Lookup</label>
+      <div class="search-box">
+        <input type="text" id="test-input" placeholder="Type a word (e.g. serendipity)" autocomplete="off">
+        <button id="test-btn">Lookup</button>
+      </div>
+      <div id="test-results" class="test-results hidden">
+        <div class="res-header">
+          <span id="res-word" class="res-word"></span>
+          <button id="res-play" class="play-btn">🔊 Listen</button>
+        </div>
+        <div id="res-phonetic" class="res-phonetic"></div>
+        <div id="res-def" class="res-def"></div>
+      </div>
+    </section>
+
+    <!-- Audio Settings -->
+    <section class="section">
+      <label class="section-label">Speech Settings</label>
+      
+      <div class="setting-item">
+        <span>Default Speed</span>
+        <div class="speed-selector" id="speed-selector">
+          <button data-rate="0.75">0.75x</button>
+          <button data-rate="1.0" class="active">1.0x</button>
+          <button data-rate="1.25">1.25x</button>
+          <button data-rate="1.5">1.5x</button>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <span>Preferred Voice</span>
+        <select id="voice-select" class="voice-select">
+          <option value="">Default System Voice</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Instructions / Tips -->
+    <section class="section tips-box">
+      <h3>💡 How to use on any webpage:</h3>
+      <ol class="tips-list">
+        <li>Highlight any word or phrase on any website.</li>
+        <li>Right-click and select <strong>Define & Pronounce</strong>.</li>
+        <li>View definitions & hear audio in a non-disruptive floating popup overlay!</li>
+      </ol>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Built for seamless offline & online reading</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
