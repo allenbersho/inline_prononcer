@@ -7,7 +7,7 @@
   z-index: 2147483647;
 }
 
-*, *::before, *::after {
+:host *, :host *::before, :host *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;

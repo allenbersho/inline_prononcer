@@ -104,14 +104,18 @@
     return shadowRoot;
   }
 
+  let cachedCSSText = null;
+
   /**
    * Fetch CSS rules for Shadow DOM
    */
   async function fetchStyleContent() {
+    if (cachedCSSText) return cachedCSSText;
     try {
       const url = chrome.runtime.getURL('content.css');
       const res = await fetch(url);
-      return await res.text();
+      cachedCSSText = await res.text();
+      return cachedCSSText;
     } catch (e) {
       console.warn("Using fallback styles for Inline Define & Pronounce", e);
       return getFallbackCSS();
